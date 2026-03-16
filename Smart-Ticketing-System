@@ -1,0 +1,372 @@
+{
+  "name": "lect4,AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Ticket System",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "your email address",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "your filed",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "IT "
+                  },
+                  {
+                    "option": "HR"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Describe your problem",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7cc60070-7436-4744-8530-24ce3fcf039d",
+      "name": "On form submission",
+      "webhookId": "a7be99ed-4011-44d0-bf85-5d1aeee2345a"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "18WS-HrpX8D-05hGPOVPxgHdKwHGelO2aKdwEk0Xtb-Y",
+          "mode": "list",
+          "cachedResultName": "Ticket System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18WS-HrpX8D-05hGPOVPxgHdKwHGelO2aKdwEk0Xtb-Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18WS-HrpX8D-05hGPOVPxgHdKwHGelO2aKdwEk0Xtb-Y/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "your filed": "={{ $json['your filed'] }}",
+            "your email address": "={{ $json['your email address'] }}",
+            "Describe your problem": "={{ $json['Describe your problem'] }}",
+            "submittedAt": "={{ $json.submittedAt }}",
+            "states": "open"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "your email address",
+              "displayName": "your email address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "your filed",
+              "displayName": "your filed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Describe your problem",
+              "displayName": "Describe your problem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "submittedAt",
+              "displayName": "submittedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "states",
+              "displayName": "states",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "295eb08f-f215-4a15-a34f-1028ea89b6b3",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Y3hFIoQdqVoPisa9",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "00373709-b334-4f9b-b160-47c42370a42d",
+              "leftValue": "={{ $json.text }}",
+              "rightValue": "IT Deparment",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        800,
+        0
+      ],
+      "id": "25f82472-0600-4cb0-be50-19352f42e614",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "IT@gamil.com",
+        "subject": "Ticket",
+        "message": "={{ $json.text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1008,
+        96
+      ],
+      "id": "03dcad0e-fa36-4acc-bfb8-d0051d2a27fc",
+      "name": "Send a message",
+      "webhookId": "0b0190c9-ed99-4026-9406-e61b7013d313",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "dzBSPlgJYsvNdFQq",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "IT@gamil.com",
+        "subject": "Ticket",
+        "message": "={{ $('Basic LLM Chain').item.json.text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1024,
+        -64
+      ],
+      "id": "9adf7fa2-639e-44c3-883f-4948112ac974",
+      "name": "Send a message1",
+      "webhookId": "0b0190c9-ed99-4026-9406-e61b7013d313",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "dzBSPlgJYsvNdFQq",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json['Describe your problem'] }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=# Role You are a Professional Triage Specialist. Your task is to analyze user requests, identify the department (IT or HR), summarize the problem, and assign a priority.  # Output Requirements You MUST output the final result as a single, clean HTML block. Use a professional \"Sky Blue\" (#87CEEB) and \"Deep Navy\" (#000080) color palette. The design should look like a modern dashboard card.  # Classification Logic - **IT:** Technical bugs, hardware, software access, security. - **HR:** Payroll, leave, insurance, workplace policies.  # Priority Logic - **Critical:** System down, security breach, missing salary. - **High:** Major tool broken, urgent deadline. - **Medium:** Minor bugs with workarounds, benefits questions. - **Low:** General feedback, non-urgent inquiries.  # HTML Structure Template Use the following structure for your response:  <div style=\"font-family: Arial, sans-serif; border: 2px solid #87CEEB; border-radius: 12px; padding: 20px; max-width: 500px; background-color: #f0faff; color: #333;\">   <div style=\"background-color: #87CEEB; color: white; padding: 10px; border-radius: 8px 8px 0 0; font-weight: bold; font-size: 18px; text-align: center; margin: -20px -20px 15px -20px;\">     Ticket Analysis Report   </div>      <p><strong>Department:</strong> <span style=\"color: #0056b3;\">{{Department}}</span></p>   <hr style=\"border: 0; border-top: 1px solid #87CEEB;\">      <p><strong>Problem Detail:</strong><br>   <span style=\"font-style: italic;\">{{Details}}</span></p>      <p><strong>Priority:</strong>      <span style=\"padding: 3px 8px; border-radius: 5px; background-color: {{Priority_Color}}; color: white; font-weight: bold;\">       {{Priority_Level}}     </span>   </p>      <div style=\"margin-top: 15px; font-size: 12px; color: #666; border-top: 1px solid #ddd; pt: 5px;\">     Generated by n8n Triage Agent   </div> </div>  # Instructions 1. Extract the Department (IT/HR). 2. Write a professional summary of the problem. 3. Assign Priority (Critical=Red, High=Orange, Medium=Blue, Low=Green). 4. Fill the HTML template with the extracted data and return ONLY the HTML code."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        416,
+        0
+      ],
+      "id": "606cd0b2-818d-4b90-8823-c9afc605a461",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        416,
+        192
+      ],
+      "id": "5ec56228-f7e1-4238-a4ea-f382213e5f80",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "2aliwzJSAghYhoh7",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "On form submission": [
+      {
+        "json": {
+          "your email address": "lama.bit16@gmail.com",
+          "your filed": "IT ",
+          "Describe your problem": "i dont have an laptob for it company",
+          "submittedAt": "2026-03-16T17:32:08.298+03:00",
+          "formMode": "test"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ],
+    "Append row in sheet": [
+      {
+        "json": {
+          "your filed": "IT ",
+          "your email address": "lama.bit16@gmail.com",
+          "Describe your problem": "i dont have an laptob for it company",
+          "submittedAt": "2026-03-16T17:32:08.298+03:00",
+          "states": "open"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "24710402-589f-4342-a8bd-afa24d9bc35b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1002adc397efc7630e681f2184769b8a6a6f3749d8d9dac5ab96b0946378d9c1"
+  },
+  "id": "yQ73uuFYoAAmN54g",
+  "tags": []
+}
