@@ -1,50 +1,50 @@
-# Smart Ticketing System 🎫 | نظام التذاكر الذكي للأتمتة
+# Smart Issue Management System 🚀 | نظام إدارة المشكلات الذكي
 
 ## 🌟 Overview | نظرة عامة
-**Smart Ticketing System** is an automated workflow built using **n8n**. It is designed to streamline internal company operations by managing employee requests and technical issues, then routing them intelligently to the relevant departments (**IT** or **HR**).
+**Smart Issue Management System** is an advanced automated workflow built using **n8n**. It streamlines how internal company issues are reported by employees and ensures they are intelligently routed to the **IT** or **HR** departments for swift resolution.
 
-**نظام التذاكر الذكي** هو سير عمل مؤتمت تم بناؤه باستخدام أداة **n8n**. صُمم هذا النظام لتنظيم العمليات الداخلية في الشركات من خلال إدارة طلبات الموظفين والمشكلات التقنية، ومن ثم توجيهها بذكاء إلى الأقسام المعنية (**IT** أو **HR**).
+**نظام إدارة المشكلات الذكي** هو سير عمل مؤتمت متطور تم بناؤه باستخدام **n8n**. يقوم النظام بتنظيم آلية تبليغ الموظفين عن المشكلات الداخلية وضمان توجيهها بذكاء إلى أقسام **IT** أو **HR** لحلها بسرعة وكفاءة.
 
 ---
 
 ## 🚀 Features | المميزات
-* **Automated Routing:** Tickets are automatically categorized and sent to the right department.
-* **Centralized Requests:** Simplifies how employees report issues.
-* **Efficiency:** Reduces manual intervention and speeds up response time.
-* **توجيه تلقائي:** يتم تصنيف التذاكر وإرسالها تلقائياً للقسم المختص.
-* **مركزية الطلبات:** تبسيط طريقة إبلاغ الموظفين عن المشكلات.
-* **الكفاءة:** تقليل التدخل البشري وتسريع وقت الاستجابة.
+* **Automated Problem Routing:** Intelligent classification of reported issues.
+* **Direct Department Sync:** Seamless communication with IT and HR teams.
+* **Operational Efficiency:** Eliminating manual tracking and reducing response time.
+* **توجيه تلقائي للمشكلات:** تصنيف ذكي للمشكلات المبلغ عنها.
+* **ربط مباشر مع الأقسام:** تواصل سلس وفوري مع فريقي الـ IT والموارد البشرية.
+* **الكفاءة التشغيلية:** إلغاء التتبع اليدوي وتقليل وقت الاستجابة.
 
 ---
 
 ## 🛠️ Tools Used | الأدوات المستخدمة
-* **n8n:** For workflow automation and logic design.
-* **JSON:** For workflow configuration and export.
-* **GitHub:** For version control and project hosting.
-
----
-
-## 📸 Preview | معاينة المشروع
-*(Note: You can add your images here by uploading them to GitHub and linking them)*
-*(ملاحظة: يمكنكِ إضافة صور المشروع هنا لتظهر بشكل مباشر)*
-
----
-
-## 📖 How to Use | كيفية الاستخدام
-1.  Download the `smart-ticketing-workflow.json` file.
-2.  Import it into your **n8n** instance.
-3.  Configure your nodes (Email, Telegram, or Google Sheets) and activate the workflow.
-
-1. قم بتحميل ملف `smart-ticketing-workflow.json`.
-2. قم بعمل استيراد (Import) للملف داخل منصة **n8n**.
-3. قم بضبط الإعدادات (مثل البريد أو التليجرام) وفعّل سير العمل.
+* **n8n:** Automation engine.
+* **JSON:** Workflow configuration.
+* **GitHub:** Portfolio & Version control.
 
 ---
 
 ## 👤 About Me | عني
-I am a **Business Information Technology (BIT)** student, passionate about AI, automation, and UI/UX design. This project is part of my continuous journey in mastering low-code tools and workflow engineering.
+I am a **Business Information Technology (BIT)** student with a deep interest in the intersection of technology and business. My focus areas include:
+* 🤖 **AI & Machine Learning**
+* ⚙️ **Workflow Automation**
+* 🎨 **UI/UX Design**
 
-أنا طالبة في تخصص **تكنولوجيا معلومات الأعمال (BIT)**، شغوفة بالذكاء الاصطناعي، الأتمتة، وتصميم تجربة المستخدم. هذا المشروع هو جزء من رحلتي المستمرة في إتقان أدوات الـ Low-code وهندسة سير العمل.
+أنا طالبة في تخصص **تكنولوجيا معلومات الأعمال (BIT)**، لدي اهتمام عميق بنقطة التقاء التكنولوجيا بالأعمال. أركز في مهاراتي على:
+* **الذكاء الاصطناعي وتعلم الآلة**
+* **أتمتة سير العمل (Automation)**
+* **تصميم واجهات وتجربة المستخدم (UI/UX)**
 
 ---
-*Created with 💻 by [lamabit16]*
+
+## 📖 How to Use | كيفية الاستخدام
+1. Download the `.json` file from this repo.
+2. Import it into your **n8n** dashboard.
+3. Link your communication nodes (Email/Telegram/Slack).
+
+1. قم بتحميل ملف الـ `.json` من هذا المستودع.
+2. قم بعمل استيراد للملف في لوحة تحكم **n8n**.
+3. قم بربط العقد (Nodes) بوسائل التواصل الخاصة بك.
+
+---
+*Developed with focus and logic by [lamabit16] | 2026*
